@@ -1,0 +1,26 @@
+7章　Module
+1) 
+test.ts
+===
+export const name: string = "uhoy";
+export const age: number = 16;
+
+type Animal = { name: string; age: number };
+export { Animal };
+====
+
+p1.ts
+====
+import { name, age as UhyoAge, Animal } from "./test"
+console.log(`名前は${name}で年は${UhyoAge}です`);
+====
+*TypeScriptは1ファイル1モジュール
+*export function、export class、export type 等が可能
+*export default 式; import 変数名 from "モジュール名"　が可能だがあまり使用しない
+
+2)
+import * as uhyo from "./test"
+console.log(uhyo.name);
+*const user1: uhyo.Animal = { name: "Jim", age: 20 }; のようになる
+
+*TypeScript非対応モジュールはnpm install -D @types/express等して型定義を補完する必要があることがある。

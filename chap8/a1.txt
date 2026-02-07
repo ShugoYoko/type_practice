@@ -1,0 +1,77 @@
+8章　Promise
+1) 非同期処理、完了まで停止する処理
+*JavaScriptはシングルスレッドモデルである。
+*非同期処理はノンブロッキング処理である。非同期処理は実行後にコールバック関数を呼び出し何かしたい
+
+2)タイマーを設定しました。→3秒後「タイマーが呼び出されました」
+*同期処理中に非同期処理は割り込まず、非同期処理の終了までプログラムは終了しない
+
+3)
+const file = readFile("test.txt", "utf8");
+file.then((data) => { console.log(data); },
+    (error: unknown) => { console.log("失敗", error) });
+*readFile()はPromise<string>というstring型の結果を持つPromiseオブジェクトを返す
+*Promiseの結果が決まることを解決(settlement)といい、成功するとthenに登録されたコールバック関数を返す。
+*thenは複数設定可能で上から実行される。
+*エラーが起きたらcatchが実行され、何が何でも実行したいときはfinallyに登録する
+file.catch((err) => { console.log("Not Good", err) });
+file.finally(() => { console.log("終了") });
+
+4)
+const p = new Promise<string>((resolve) => {
+    setTimeout(
+        () => { resolve("成功"); }, 3000
+    )
+});
+p.then((msg) => { console.log(`結果は${msg}`) });
+
+5)
+const p = Promise.all([readFile("test.txt", "utf8"), readFile("test2.txt", "utf8")]);
+p.then((results) => {
+    const [test1, test2] = results;
+    console.log(test1);
+    console.log(test2);
+});
+*その他の静的メソッド:Promise.resolve(100):同等:new Promise((resolve)=>{resolve(100);})
+*Promise.reject("foo"):同等:new Promise((resolve,reject)=>{reject("foo");})
+*Promise.race(Promise配列)→最も早く結果を返したPromiseを格納、Promice.any(Promise配列)→成功した中で一番早く返したPromiseを格納
+
+6)
+const sleepReject = (duration: number) => {
+    return new Promise<never>((resolve, rejects) => {
+        setTimeout(rejects, duration)
+    });
+};
+
+const p = Promise.allSettled([readFile("test.txt", "utf8"), sleepReject(5000)]);
+p.then((result) => { console.log(result); });
+*then,catch,finallyメソッドも新しいPromiseオブジェクトを生成する
+
+7)
+readFile("test.txt", "utf8")
+    .then((result) => result + result)
+    .then((result) => console.log(result))
+    .catch(() => console.log("失敗"))
+*thenで成功したPromiseをさらに次のthenで使用している(Promiseチェーンという)
+*モジュールを非同期的に読み込む dynamic import : import("モジュール名").then..　
+
+8)(2)→(1)→(4)→(3)
+*async関数の戻り値はPromise
+(1)はよばれた時点で実行され、Promiseにnumが格納されるがthenは一旦同期処理の実行を待ち、その後実行される
+
+9)
+async function main(): Promise<void> {
+    const { readFile, writeFile } = await import("fs/promises");
+    try {
+        const fooContens = await readFile("foo.txt", "utf8");
+        await writeFile("bar.txt", fooContens + fooContens); //戻り値を使用しないawait
+        console.log("書き込み終了");
+    } catch {
+        console.log("失敗");
+    }
+}
+
+main().then(() => { console.log("main処理終了"); })
+*await 式(Promiseオブジェクト) はasync関数またはトップレベルでのみ使用できる
+*await:Promiseの結果が出るまで待つが、async関数を中断するだけでメインプロセスは続く。
+*await 式　戻り値はPromiseの結果

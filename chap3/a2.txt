@@ -1,0 +1,54 @@
+3章　object
+16) 
+let tuple:[string,number]=["foo",0];
+*タプルは要素数が固定された配列。
+*読み取り専用:readonly [string,number] や[string,number?]オプショナルがある
+
+17)
+const { num, obj: { foo: fooVar } = { foo: "test" } } = nested;
+* デフォルト値はundefinedのとき適用される。
+
+18)
+const [, second, , fourth, ...rest] = arr18;
+* ,,でskipでき、...で残りを格納できる。
+//console.log(second); //2
+//console.log(fourth); //8
+//console.log(rest); //[16,32]
+
+19)
+const d = new Date();
+const timeNum = d.getTime();
+const now = Date.now();
+console.log(d, timeNum, now)
+
+20)
+const r = /ab+c/;
+console.log(r.test("aabbc"));
+console.log("Hello,abbc world!abbbc".replace(/ab+c/g, "foobar")); //gは全部置換
+const results = "Hello,abbc world!abbbc".match(/a(b+)c/); //():キャプチャリンググループ
+if (results != null) {
+    for (const reg of results) {
+        console.log(reg)
+    }
+}
+*results[0]には文字全体、results[1]には()部分が入る
+
+21)
+const map: Map<string, number> = new Map();
+map.set("foo", 123);
+console.log(map.get("foo")); //存在しない場合、undefined
+console.log(map.has("bar"));
+map.delete("foo");
+map.clear();
+*ほかにもSet（集合）がある。add,has,delete等
+*WeakMap,WeakSetといったもの（弱参照なもの）もある
+
+22)
+const lines = text.split('\n');
+for (const line of lines) {
+    if (line === "") {
+        continue;
+    }
+    const [name, age] = line.split(',');
+    users.push({ name, age: Number(age) });
+}

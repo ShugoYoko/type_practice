@@ -1,0 +1,70 @@
+//2章sytax
+1) 結果が返るのが式、結果が返らないのが文。;
+
+2) //
+/*
+複数行
+*/
+
+3) 識別子
+使える文字：Unicode,$,_ 先頭数字はダメ
+変数名：最初小文字、型名：最初大文字
+
+4) const msg: string = "Hello"
+*JavaScritpだと型注釈部分(: string)が不要
+
+5) 再代入可能、宣言時に値の代入が不要
+*変数宣言の90%はconstを使用。letは再代入したいとき以外使用しないこと
+
+6) 
+let a:number //他の言語だとdoubleに相当
+let b:bigint 
+let c:string
+let d:boolean
+let e:null
+let f:undefined //nullとundefinedのどちらか使うなら、undefined
+let g:symbol
+
+7)リテラル
+
+8)
+const hex = 0xff;
+const small = 4e-5;
+const bigint = (123n + 456n) * 2n;
+*違う型は計算できないからnumber同士、bigint同士でしか計算できない
+
+9) 
+const str1 = "Hello";
+const str2 = 'hello';
+const msg = `${str1}
+${str2}`;
+\n:エスケープシーケンス
+
+10) true,false
+
+11) 1001000
+*暗黙の変換でnumberの100がstringに変換され、文字としてくっつく
+
+12)
+const num1 = Number(x);　//変換が上手くいかないとNaN
+const num2 = BigInt(x); //変換が上手くいかないとランタイムエラー
+const str = String(y);
+Boolean falseになるもの：0,NaN,0n,"",null,undefined
+
+13)
+ans = 3 ** 3;
+ans = 7 % 2;
+ans = 2 * 8 + 3;
+ans = 6 / 3 - 2;
+優先順位：** > *,/,% > +,- 同率の時は左から
+
+14) + , - , ++ , --
+*+は文字列をnumber型に変換するが、Numberを主に使用
+*-は数値の正負を反転
+*++,--は前置、後置で意味が変わるため、foo++;などの式文で使用。
+
+15)
+比較：> , >= , < , <=
+等価:== , != , === , !==
+使うべきでない：==,!= *暗黙の型変換されるため
+使用しても良いケース：x==null *x===null||x===undefinedとなるため

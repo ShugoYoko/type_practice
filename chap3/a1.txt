@@ -1,0 +1,79 @@
+3章　object
+1) 
+const obj = { foo: 123, "bar": "Hello" }
+console.log(obj["bar"]);
+obj.foo = 456;
+プロパティ名に使用可能：識別子、文字列リテラル、数値リテラル
+*オブジェクトは連想配列(辞書)、{}:オブジェクトリテラル
+
+2)
+const user = { userName, age: 20 };
+*const user = { userName:userName, age: 20 }; も可
+
+3)
+const obj2 = { [propName]: 456, };
+*console.log(obj2["foobar"]);のように値を取得できる
+
+4)
+console.log(msg[numAge>= 10 ? "good" : "bad"]);
+*const でもオブジェクトのプロパティは変化できる。参照が変わらないから
+
+5)
+const obj2 = { foo: 123, ...obj1 };
+*console.log(obj2.baz); //789 スプレッド構文:プロパティが被った場合後優先（エラーが出ることもある）
+*スプレッド構文はコピーになる：オブジェクトは参照が同一な時に同一判定がされる。
+
+6)
+const copyFoo = { ...foo };
+const copyNest = { numnest: { ...nest.numnest } };
+*nest.numnest.nest = 100; このように変更しても大丈夫
+*nestのコピー(ディープコピー)はライブラリなどが使用される
+
+7)
+type Foo = { foo: number; text: string };
+const obj7: Foo = { foo: 789, text: "hello" };
+*const obj7: { foo: number; text: string }= { foo: 789, text: "hello" }; のように直接かける
+*type文でプリミティブ型に別名が付けれる。type文はTS特有
+*interface Foo{ foo: number; text: string }; のように型を過去定義していた
+*インデクスシグネチャーというものもあるが、型安全の観点から微妙　type Price={[key:string]:number};　任意のプロパティ名に対してnumber型を取る
+
+8)
+type MyObj = { foo: number; readonly biz: boolean; baz?: string };
+*xx.biz=falseでエラーメッセージが出る。bazプロパティの値は入れていない場合、undefined
+
+9) type T = typeof obj9;
+
+10) 部分型
+
+11)
+type Family<Parent extends HasName, Child extends HasName = Animal> = { mother: Parent; child: Child };
+type T = Family<Animal, Human>;
+*型引数を指定しないとコンパイルエラー
+*オプショナルな引数は省略した場合に使用される。一度設定すると以降も設定する必要あり。
+
+12)
+const arr2 = [1, 2, 3, ...arr1]; //スプレッド構文使用可
+console.log(arr2[0]); //[]でアクセスできるのがオブジェクトの証明
+arr2[1] = 5; //constだがプロパティの値の変更は可能
+
+13)
+const boolArr: boolean[] = [true, false];
+const objArr: Array<{ name: string; age: number }> = [
+    { name: "Bob", age: 15 },
+    { name: "Tom", age: 30 },
+];
+const numArr: readonly number[] = [1, 2, 3];
+
+14)
+arr14.push(1000);
+console.log(arr14.includes(3));
+console.log(arr14.indexOf(3));
+console.log(arr14.length);
+*MDNを活用すること
+
+15)
+for (const elm of arr15) {
+    console.log(elm);
+}
+*各ループごとにconstが生成される。
+*イテレータ（繰り返し処理のためのインターフェース）を取り出せる。(配列,Map等)

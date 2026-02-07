@@ -1,0 +1,97 @@
+5章　class
+1) 
+class User {
+    name: string = "";
+    age: number = 0;
+}
+const user = new User();
+user.age = 26;
+console.log(user.age);
+*プロパティに値を入れない場合、コンストラクタが必要
+
+2)?  <例.name?:stirng>
+
+3)
+class User {
+    age: number;
+    constructor(age: number) {
+        this.age = age;
+    }
+    static adName: string = "Jim";
+    static getAdUser() {
+        return new User(26);
+    }
+}
+console.log(User.adName);
+const user = User.getAdUser();
+
+4) public,protected,private 省略するとpublic
+
+5)
+class User<T> {
+    name: string;
+    #age: number;
+    readonly data: T;
+    constructor(name: string, age: number, data: T) {
+        this.name = name;
+        this.#age = age;
+        this.data = data;
+    }
+    public isAdult(): boolean {
+        return this.#age >= 20;
+    }
+}
+const user1 = new User<string>("Jim", 26, "追加データ");
+console.log(user1.isAdult());
+
+6)
+const user2: User = { name: 'Jim', age: 25, isAdult: () => { return false } }
+console.log(user2 instanceof User ? "ok" : "ng");
+*okが出力されるのはnew()で作成されたuser1のみ
+*instanceof はあまり使用しない
+*typeと変数の2つの名前空間があり、classは両方を同時に定義している
+
+7)
+class PremiumUser extends CustomUser {
+    rank: number;
+    constructor(name: string, age: number, rank: number) {
+        super(name, age); //親クラスのコンストラクタ呼び出し
+        this.rank = rank;
+    }
+    public override isAdult(): boolean {
+        return false;
+    }
+}
+*継承はあまり使用しない(継承すると部分型の関係)
+*オーバーライドするときは引数と返り値の型が同じであること
+*overrideは必須ではないが、間違っているときにコンパイルエラーを出力してくれる
+
+8)
+class Student implements HasName{
+    name: string;
+    #age:number;
+    constructor(name:string,age:number){
+        this.name=name;
+        this.#age=age;
+    }
+    filterOlder(students:readonly Student[]):Student[]{
+        return students.filter((u)=>u.#age>this.#age);
+    }
+}
+*implementsは無くても部分型になるが宣言することで分かりやすくできる
+*thisは自分自身を表すオブジェクトだが、staticではクラスオブジェクト、アロー関数では外側を受け継ぐ。
+
+9)ランタイムエラー、クラッシュ、スタックトレース
+
+10)
+try {
+    const err = new Error("エラーが発生しました");
+    throw err;
+} catch (err) {
+    console.log(err);
+} finally {
+    console.log("終了");
+}
+*try-finallyも可。（finallyはエラーが出ても何が何でも実行する）
+*errにはエラーメッセージ、スタックトレースが出力される
+*処理の失敗はI/O系の例外を除いて、undefinedを返すのがベター

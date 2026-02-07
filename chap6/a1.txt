@@ -1,0 +1,45 @@
+6章　Advanced type
+1) 
+type Test = Animal | Human;
+type Test2 = Animal & Human;
+*プロパティがあるかないかの表現としてユニオン型とage?:numberのオプションがあるが、オプションは無いことが許容される
+*インターセクション型は{Animal,Human}という意味になる。
+
+2)
+const time=getTime?.();
+*human?.age (human?.["age"]も可)はhumanがnull又はundefinedのとき、undefinedを返し、その後は実行しない
+
+3)
+let person:"Jim"|"Tom"="Jim";
+*リテラル型はそのリテラルしか格納しない型。const one=1は1型と推定される.
+*let と{}のなかで型が推定されるときはwidening(拡大:1型→number)される。
+
+4)
+function getName(pet:Pet):string{
+    switch(pet.tag){
+        case "cat":
+            return "名無し";
+        case "dog":
+            return pet.name;
+    }
+}
+*タグ付きユニオン型と言われる。ユニオン型はif(===)やswitchで型の絞り込みが可能
+*typeof 変数で型を返すがstringやobjectにまるめられる
+
+5)lookup型(Humanのageプロパティの型)、Humanプロパティを文字列としたリテラル型("name"|"age"等,keyof型)
+
+6)変更できない型になる(readonlyタプル型、wideningしないリテラル型等)
+* 式 as 型[<型>式]を型アサーションといい、その型に強制的に変えることで基本的に避けるべき。
+
+7) any型、unknown型
+*object型:プリミティブ型以外のオブジェクト型、never型:当てはまる値が存在しない型(エラーを返す関数の戻り値の型等)
+*void型:何も返さない関数の戻り値等
+*ユーザー定義型ガード:引数名 is 型 あんまり使用しない
+*可変長タプル型:...string[] 任意個のstringが入る
+*mapped types:[P in K]:T(P:型変数名,K,T:型)
+type Fruits="apple"|"orange";
+type FruitsNumber={[p in Fruits]:number}; {apple:3,orange:10}等
+*conditional types:X extends Y?S:T (XがYの部分型ならS、違えばT)
+
+8)Readonly<T>
+*ほかにもPartial<T>,Required<T>,Pick<T,K>,Omit<T,K>,Extract<T,U>,Exclude<T,U>,NonNullable<T>といった型がある。

@@ -1,0 +1,125 @@
+4章　function
+1) 
+function range(min: number, max: number): number[] {
+    const result = [];
+    for (let i = min; i <= max; i++) {
+        result.push(i);
+    }
+    return result;
+}
+console.log(range(5, 10));
+
+2)
+function helloNum(count: number): void {
+    if (count >= 10) { return; } //早期リターン
+    for (let i = 0; i < count; i++) {
+        console.log("hello");
+    }
+}
+helloNum(3);
+*返り値の型は省略できるが、書いた方が関数作成時にチェックが効いて便利
+
+3)
+const calcBMI1 = function (human: Human): number {
+    return human.weight / human.height ** 2;
+}; //関数式
+const calcBMI2 = (human: Human): number => { return human.weight / human.height ** 2; }; //アロー関数式
+const calcBMI3 = ({ height, weight }: Human): number => { return weight / height ** 2 }; //アロー関数（分割代入）
+const calcBMI4 = ({ height, weight }: Human): number => weight / height ** 2; //アロー関数の省略形
+console.log(calcBMI4(person));
+*分割代入でhuman.を省略できる。
+*アロー関数式がベター。省略形の場合、オブジェクトを返り値とするときは、({})の形になる。
+*関数は関数オブジェクト(値)である。
+
+4)
+double(num: number): number {
+        return num * 2;
+    }
+
+console.log(obj.double(3));
+*関数をオブジェクトのプロパティで定義する
+
+5)
+const sum = (...args: number[]): number => {
+    let result = 0;
+    for (const num of args) {
+        result += num;
+    }
+    return result;
+}
+console.log(sum(1, 2, 3, 4));
+const nums = [4, 5, 6];
+console.log(sum(...nums)); //スプレッド構文
+*固定長引数で関数が定義された場合はタプル型で渡せる
+
+6) 引数の省略に関するもの
+const lowerStr = (str: string, flag?: boolean): string => {
+    if (flag) {
+        return str.toLowerCase();
+    } else {
+        return str.toUpperCase();
+    }
+} //オプショナルが省略された場合undefined
+const lowerStr2 = (str: string, flag: boolean = true): string => {
+    if (flag) {
+        return str.toLowerCase();
+    } else {
+        return str.toUpperCase();
+    }
+} //デフォルト値を設定した場合、以降の引数も必要
+
+7) 関数の引数が関数の場合、その引数をコールバック関数といい、引数を受けとる関数を高階関数という。
+
+8) 
+const names = users.map((user: User): string => user.name);
+*map関数：配列の各要素に対してコールバック関数の処理をした配列が入る.
+*コールバック関数として関数式の値を入れることも可能(lowerStr2のような)
+
+9)
+type T = (repeatNum: number) => string;
+const xRepeat: T = (num: number): string => "x".repeat(num);
+
+*関数の型において戻り値は省略可能だが、関数作成時に便利なので付けておいた方がよい
+*引数の型が省略可能なケース：変数に型注釈がある or コールバック関数がある　<いったん省略してみてエラーで対応するのもアリ>
+*コールシグネチャ<参考>:オブジェクト型の構文で関数を表現したもの<過去>
+type MyFunc = { isUsed: boolean; (arg: number): void; }
+const MF: MyFunc = (num) => { console.log("MF") };
+MF.isUsed = false;
+MF(3);
+*部分型について：引数が部分型ならそのまま入る、引数の数が呼び出し時に多い場合は無視される<注意は出る>
+*返り値void型は他の型(返り値がある型)も格納できる
+type F = (num1: number, num2: number) => void;
+const add: F = (num1, num2) => num1 + num2;
+*引数がreadonly number[]<こっちがベター>のとき、readonlyとつかないものが引数として使える。number[]のとき、readonly[]は入らない。
+
+10)
+function repeat<T>(element: T, len: number): T[] {
+    const result: T[] = [];
+    for (let i = 0; i < len; i++) {
+        result.push(element);
+    }
+    return result;
+}
+console.log(repeat<string>("a", 5));
+const repeat2 = <T>(element: T, len: number): T[] => {
+    const result: T[] = [];
+    for (let i = 0; i < len; i++) {
+        result.push(element);
+    }
+    return result;
+}
+*console.log(repeat2("ab", 5)); //<string>のような型引数は型推論により省略可能。できないときは型注釈入れる
+*extendsやオプショナル引数も同じように使用可能
+
+11)　モジュールスコープ(トップレベル)：ファイルスコープ、ブロックスコープ({})、関数スコープ
+*内と外で同じ変数名がある場合、内側のスコープが適用
+*var:昔使用されていた。ブロックに属さない、複数回定義できる
+
+12)
+const map = <T, U>(array: T[], callback: (value: T) => U): U[] => {
+    const result: U[] = [];
+    for (const ele of array) {
+        result.push(callback(ele));
+    }
+    return result;
+}
